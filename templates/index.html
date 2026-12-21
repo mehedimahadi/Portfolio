@@ -1,0 +1,243 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ profile.name }} | {{ profile.title }}</title>
+<meta name="description" content="{{ profile.name }} is a {{ profile.title }} with 3+ years of experience in manual, API and automation testing, plus project coordination in Agile teams.">
+<meta name="theme-color" content="#0e0f13">
+<meta property="og:title" content="{{ profile.name }} | {{ profile.title }}">
+<meta property="og:description" content="{{ profile.tagline }}">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="{% static 'photo/Mehedi-profile.jpeg' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"{{ profile.name }}","jobTitle":"{{ profile.title }}"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><b></b><i></i></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="{{ profile.name }}, home"><img src="{% static 'photo/Mehedi-profile.jpeg' %}" alt="{{ profile.name }}" class="brand-photo"> {{ profile.name }}</a>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <nav id="menu" class="menu" aria-label="Primary">
+    <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a>
+    <a href="#responsibilities">Responsibilities</a><a href="#skills">Skills</a><a href="#approach">Approach</a>
+    <a class="pill" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="grid-bg" data-speed="0.15" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      {% if profile.available %}<p class="badge"><span class="dot"></span>{{ profile.availability_text }}</p>{% endif %}
+      <p class="who">{{ profile.name }} · {{ profile.title }}</p>
+      <h2 class="split" aria-label="{{ profile.headline }}">{{ profile.headline }}</h2>
+      <br>
+      <p class="lead reveal">{{ profile.intro }}</p>
+      <div class="cta reveal">
+        <a class="btn primary" href="{% static profile.cv_file %}" download><i data-lucide="download"></i>Download CV</a>
+        <a class="btn ghost" href="#projects"><i data-lucide="arrow-down-right"></i>Explore my work</a>
+      </div>
+      <ul class="socials reveal">
+        {% for s in socials %}<li><a href="{{ s.url }}" {% if s.label != 'Email' %}target="_blank" rel="noopener"{% endif %} aria-label="{{ s.label }}"><i data-lucide="{{ s.icon }}"></i><span>{{ s.label }}</span></a></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="pipe reveal" aria-hidden="true">
+      <div class="pipe-top"><i></i><i></i><i></i><span>quality pipeline</span></div>
+      <ul>
+        {% for t, ic, d in qa_steps %}{% if forloop.counter0 < 6 %}
+        <li style="--i:{{ forloop.counter0 }}"><span class="st"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><em>{{ t }}</em><b></b></li>
+        {% endif %}{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <a class="scrollhint" href="#about" aria-label="Scroll down"><i data-lucide="chevron-down"></i></a>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap two">
+    <figure class="photo reveal">
+      {% if profile.photo %}<img src="{% static profile.photo %}" alt="Portrait of {{ profile.name }}" loading="lazy">{% else %}<div class="ph"><span>MH</span><small>Add your photo in data.py</small></div>{% endif %}
+      <figcaption>{{ profile.tagline }}</figcaption>
+    </figure>
+    <div>
+      <h2 class="reveal">{{ about.title }}</h2>
+      {% for p in about.paragraphs %}<p class="reveal body">{{ p }}</p>{% endfor %}
+      <ul class="hl">
+        {% for h in about.highlights %}<li class="reveal"><i data-lucide="{{ h.icon }}"></i>{{ h.text }}</li>{% endfor %}
+      </ul>
+      {% if stats %}<div class="stats">{% for s in stats %}<div class="reveal"><strong data-count="{{ s.value }}" data-dec="{{ s.decimals|default:0 }}" data-suffix="{{ s.suffix }}">{{ s.value }}{{ s.suffix }}</strong><span>{{ s.label }}</span></div>{% endfor %}</div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="sec alt" id="journey">
+  <div class="wrap">
+    <h2 class="reveal">Professional journey</h2>
+    <p class="sub reveal">Four teams, one thread: shipping software people can trust. Newest first.</p>
+    <ol class="tl">
+      <li class="rail" aria-hidden="true"><i></i></li>
+      {% for j in timeline %}
+      <li class="tl-item reveal">
+        <span class="node{% if j.current %} live{% endif %}"></span>
+        <article class="card co">
+          <button class="co-head" aria-expanded="false" aria-controls="co{{ forloop.counter }}">
+            {% if j.logo %}<img class="logo" src="{% static j.logo %}" alt="" loading="lazy">{% else %}<span class="logo mono-logo">{{ j.company|slice:":1" }}</span>{% endif %}
+            <span class="co-t"><strong>{{ j.company }}</strong><small>{{ j.role }}</small>{% if j.period %}<small class="per">{{ j.period }}</small>{% endif %}</span>
+            {% if j.current %}<span class="tag">Current</span>{% endif %}
+            <i class="chev" data-lucide="plus"></i>
+          </button>
+          <div class="co-body" id="co{{ forloop.counter }}"><div>
+            {% if j.thumbnail %}<img class="thumb" src="{% static j.thumbnail %}" alt="" loading="lazy">{% endif %}
+            <p>{{ j.summary }}</p>
+            <ul class="ticks">{% for r in j.responsibilities %}<li>{{ r }}</li>{% endfor %}</ul>
+            {% if j.achievements %}<h4>Achievements</h4><ul class="ticks">{% for a in j.achievements %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+          </div></div>
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <h2 class="reveal">Products I've helped ship</h2>
+    <p class="sub reveal">Showing only products I can talk about publicly. Details are added as they're cleared.</p>
+    <div class="filters reveal" role="tablist" aria-label="Project categories">
+      <button class="on" role="tab" aria-selected="true" data-f="all">All</button>
+      {% for c in categories %}<button role="tab" aria-selected="false" data-f="c{{ forloop.counter }}"><i data-lucide="{{ c.icon }}"></i>{{ c.name }}</button>{% endfor %}
+    </div>
+    <div class="pgrid">
+      {% for c in categories %}{% for p in c.projects %}
+      <article class="card proj reveal" data-c="c{{ forloop.parentloop.counter }}" tabindex="0">
+        <div class="shot">{% if p.image %}<img src="{% static p.image %}" alt="Preview of {{ p.name }}" loading="lazy">{% else %}<div class="shot-ph"><i data-lucide="{{ c.icon }}"></i></div>{% endif %}</div>
+        <div class="proj-b">
+          <p class="cat">{{ c.name }}</p>
+          <h3>{{ p.name }}</h3>
+          {% if p.company or p.industry %}<p class="meta">{{ p.company }}{% if p.company and p.industry %} · {% endif %}{{ p.industry }}</p>{% endif %}
+          {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+          {% if p.role %}<p><b>My role:</b> {{ p.role }}</p>{% endif %}
+          {% if p.responsibilities %}<ul class="ticks">{% for x in p.responsibilities %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+          {% if p.scope %}<p><b>Testing scope:</b> {{ p.scope|join:", " }}</p>{% endif %}
+          {% if p.contributions %}<ul class="ticks">{% for x in p.contributions %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+          {% if p.tools %}<div class="chips">{% for x in p.tools %}<span>{{ x }}</span>{% endfor %}</div>{% endif %}
+        </div>
+      </article>
+      {% endfor %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- RESPONSIBILITIES -->
+<section class="sec alt" id="responsibilities">
+  <div class="wrap">
+    <h2 class="reveal">What I take care of</h2>
+    <p class="sub reveal">{{ responsibilities.note }}</p>
+    <div class="resp">
+      {% for a in responsibilities.areas %}
+      <div class="area reveal">
+        <h3><i data-lucide="{{ a.icon }}"></i>{{ a.title }}</h3>
+        <ul class="cards">{% for t, ic in a.items %}<li class="mini"><i data-lucide="{{ ic }}"></i><span>{{ t }}</span></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <h2 class="reveal">Tools and skills</h2>
+    <p class="sub reveal">What I work with day to day, grouped by purpose.</p>
+    <div class="sgrid">
+      {% for g in skills %}
+      <div class="card skill reveal">
+        <h3><i data-lucide="{{ g.icon }}"></i>{{ g.group }}</h3>
+        <div class="chips big">{% for s in g.items %}<span style="--d:{{ forloop.counter0 }}">{{ s }}</span>{% endfor %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="sec alt" id="approach">
+  <div class="wrap">
+    <h2 class="reveal">How I approach quality</h2>
+    <p class="sub reveal">Eight steps, in order. Tap a step to read more.</p>
+    <ol class="flow" data-flow>
+      {% for t, ic, d in qa_steps %}
+      <li style="--i:{{ forloop.counter0 }}"><button aria-expanded="false"><span class="n">{{ forloop.counter }}</span><i data-lucide="{{ ic }}"></i><strong>{{ t }}</strong><small>{{ d }}</small></button></li>
+      {% endfor %}
+    </ol>
+
+    <h2 class="reveal gap">How I approach delivery</h2>
+    <p class="sub reveal">Understanding quality and execution together keeps a sprint honest.</p>
+    <ol class="flow pm" data-flow>
+      {% for t, ic, d in pm_steps %}
+      <li style="--i:{{ forloop.counter0 }}"><button aria-expanded="false"><span class="n">{{ forloop.counter }}</span><i data-lucide="{{ ic }}"></i><strong>{{ t }}</strong><small>{{ d }}</small></button></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section class="sec future" id="future">
+  <div class="orb" data-speed="-0.12" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="reveal big">{{ goals.title }}</h2>
+    <p class="sub reveal">{{ goals.text }}</p>
+    <ul class="goals">
+      {% for t, ic in goals.items %}<li class="reveal"><i data-lucide="{{ ic }}"></i>{{ t }}</li>{% endfor %}
+    </ul>
+    <p class="fine reveal">{{ goals.footer }}</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec alt" id="contact">
+  <div class="wrap two contact">
+    <div>
+      <h2 class="reveal">Have a product to build or a challenge to solve?</h2>
+      <p class="body reveal">Let's create reliable, meaningful, and impactful software experiences.</p>
+      <ul class="clist reveal">
+        <li><a href="mailto:{{ profile.email }}"><i data-lucide="mail"></i>{{ profile.email }}</a></li>
+        {% for s in socials %}{% if s.label != 'Email' %}<li><a href="{{ s.url }}" target="_blank" rel="noopener"><i data-lucide="{{ s.icon }}"></i>{{ s.label }}</a></li>{% endif %}{% endfor %}
+<!--        <li><a href="{% static profile.cv_file %}" download><i data-lucide="download"></i>Download resume</a></li>-->
+      </ul>
+    </div>
+    <form class="card form reveal" id="cform" method="post" action="{% url 'contact' %}" data-mailto="{{ profile.email }}" novalidate>
+      {% csrf_token %}
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" type="submit"><i data-lucide="send"></i>Send message</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><p>{{ profile.name }} · {{ profile.tagline }}</p></div></footer>
+<button class="totop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
